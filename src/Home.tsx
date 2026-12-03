@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 import { Card, CardContainer, Container, Spacer } from "./components/liminal";
+import styles from "./home.module.css";
 
 import {
   MdLink,
@@ -10,6 +11,7 @@ import {
   MdAlternateEmail,
   MdAccessTime,
   MdCode,
+  MdOutlineSchool,
 } from "react-icons/md";
 
 import { PiCertificateBold } from "react-icons/pi";
@@ -137,159 +139,186 @@ const Home = () => {
 
   if (!myName || !link || !sns || !project || !cert) {
     return null;
-  } 
+  }
 
   if (!isLoading) {
-  return (
-    <>
-      <Container padding={true}>
-        <img
-          style={{
-            borderRadius: "100px",
-            visibility: readyAvatarUrl === avatarUrl ? "visible" : "hidden",
-          }}
-          width="135"
-          height="135"
-          src={avatarUrl}
-          alt={myName.userName}
-        />
-        <Spacer size={16} />
-        <h1>{myName.userName}</h1>
-        <Spacer size={16} />
-        <p>{myName.userDetail}</p>
-      </Container>
+    return (
+      <>
+        <Container padding={true}>
+          <img
+            style={{
+              borderRadius: "100px",
+              visibility: readyAvatarUrl === avatarUrl ? "visible" : "hidden",
+            }}
+            width="135"
+            height="135"
+            src={avatarUrl}
+            alt={myName.userName}
+          />
+          <Spacer size={16} />
+          <h1>{myName.userName}</h1>
+          <Spacer size={16} />
+          <p>{myName.userDetail}</p>
+        </Container>
 
-      <Spacer size={120} />
-
-      <Container padding={true}>
-        <h1>
-          <MdLocationPin />
-        </h1>
-
-        <Spacer size={25} />
-
-        <CardContainer padding={true}>
-          <Card title="Saitama, Japan" detail=" " meta=" " />
-        </CardContainer>
-        <Spacer size={30} />
-      </Container>
-
-      <Container padding={true}>
-        <h1>
-          <MdAccessTime />
-        </h1>
-
-        <Spacer size={20} />
-
-        <CardContainer padding={true}>
-          <Card title={time} detail="UTC +09:00" meta=" " />
-        </CardContainer>
-
-        <Spacer size={40} />
-        <hr />
-        <Spacer size={20} />
-      </Container>
-
-      <Container padding={true}>
-        <h1>
-          <MdLink />
-        </h1>
-
-        <Spacer size={20} />
-
-        <CardContainer padding={true}>
-          {link.contents.map((content) => {
-            return (
-              <a href={content.url} target="_blank" rel="noopener noreferrer">
-                <Card title={content.title} detail={content.url} meta=" " />
-              </a>
-            );
-          })}
-        </CardContainer>
-
-        <Spacer size={40} />
-        <hr />
-        <Spacer size={20} />
-      </Container>
-
-      <Container padding={true}>
-        <h1>
-          <MdAlternateEmail />
-        </h1>
-
-        <Spacer size={25} />
-
-        <CardContainer padding={true}>
-          {sns.contents.map((content) => {
-            return (
-              <a href={content.url} target="_blank" rel="noopener noreferrer">
-                <Card title={content.title} detail={content.url} meta=" " />
-              </a>
-            );
-          })}
-        </CardContainer>
-
-        <Spacer size={40} />
-        <hr />
-        <Spacer size={20} />
-      </Container>
-
-      <Container padding={true}>
-        <h1>
-          <MdCode />
-        </h1>
-
-        <Spacer size={20} />
-
-        <CardContainer padding={true}>
-          {project.contents.map((content) => {
-            return (
-              <>
-                <Link
-                  to={`/project/${content.title}`}
-                  state={content}
-                >
-                  <Card title={content.title} detail={content.stack} meta=" " />
-                </Link>
-              </>
-            );
-          })}
-        </CardContainer>
-
-        <Spacer size={40} />
-        <hr />
-        <Spacer size={20} />
-      </Container>
-
-      <Container padding={true}>
-        <h1>
-          <PiCertificateBold />
-        </h1>
-
-        <Spacer size={20} />
+        <Spacer size={120} />
 
         <Container padding={true}>
-          {cert.contents.map((content) => {
-            const date = new Date(content.date!);
-            const formatted = new Intl.DateTimeFormat("ja-JP-u-ca-japanese", {
-              era: "long",
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-              timeZone: "Asia/Tokyo",
-            }).format(date);
+          <h1>
+            <MdLocationPin />
+          </h1>
 
-            return (
-              <>
-                <Card title={content.title} detail={formatted} meta=" " />
-                <Spacer size={20} />
-              </>
-            );
-          })}
+          <Spacer size={25} />
+
+          <CardContainer padding={true}>
+            <Card title="Saitama, Japan" detail=" " meta=" " />
+          </CardContainer>
+          <Spacer size={30} />
         </Container>
-      </Container>
-    </>
-  );
+
+        <Container padding={true}>
+          <h1>
+            <MdAccessTime />
+          </h1>
+
+          <Spacer size={20} />
+
+          <CardContainer padding={true}>
+            <Card title={time} detail="UTC +09:00" meta=" " />
+          </CardContainer>
+
+          <Spacer size={40} />
+          <hr />
+          <Spacer size={20} />
+        </Container>
+
+        <Container padding={true}>
+          <h1>
+            <MdLink />
+          </h1>
+
+          <Spacer size={20} />
+
+          <CardContainer padding={true}>
+            {link.contents.map((content) => {
+              return (
+                <a href={content.url} target="_blank" rel="noopener noreferrer">
+                  <Card title={content.title} detail={content.url} meta=" " />
+                </a>
+              );
+            })}
+          </CardContainer>
+
+          <Spacer size={40} />
+          <hr />
+          <Spacer size={20} />
+        </Container>
+
+        <Container padding={true}>
+          <h1>
+            <MdAlternateEmail />
+          </h1>
+
+          <Spacer size={25} />
+
+          <CardContainer padding={true}>
+            {sns.contents.map((content) => {
+              return (
+                <a href={content.url} target="_blank" rel="noopener noreferrer">
+                  <Card title={content.title} detail={content.url} meta=" " />
+                </a>
+              );
+            })}
+          </CardContainer>
+
+          <Spacer size={40} />
+          <hr />
+          <Spacer size={20} />
+        </Container>
+
+        <Container padding={true}>
+          <h1>
+            <MdCode />
+          </h1>
+
+          <Spacer size={20} />
+
+          <CardContainer padding={true}>
+            {project.contents.map((content) => {
+              return (
+                <>
+                  <Link to={`/project/${content.title}`} state={content}>
+                    <Card
+                      title={content.title}
+                      detail={content.stack}
+                      meta=" "
+                    />
+                  </Link>
+                </>
+              );
+            })}
+          </CardContainer>
+
+          <Spacer size={40} />
+          <hr />
+          <Spacer size={20} />
+        </Container>
+
+        <Container padding={true}>
+          <h1>
+            <MdOutlineSchool />
+          </h1>
+
+          <Spacer size={20} />
+
+          <Container padding={true}>
+            <div className={styles.schoolBox}>
+              <Card
+                title="アルスコンピュータ専門学校 情報システム科 システム開発コース"
+                detail="令和9年3月 卒業見込 (令和8年4月 入学)"
+                meta=" "
+              />
+            </div>
+          </Container>
+          <Spacer size={40} />
+          <hr />
+          <Spacer size={20} />
+        </Container>
+
+        <Container padding={true}>
+          <h1>
+            <PiCertificateBold />
+          </h1>
+
+          <Spacer size={20} />
+
+          <Container padding={true}>
+            <div className={styles.schoolBox}>
+              {cert.contents.map((content) => {
+                const date = new Date(content.date!);
+                const formatted = new Intl.DateTimeFormat(
+                  "ja-JP-u-ca-japanese",
+                  {
+                    era: "long",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    timeZone: "Asia/Tokyo",
+                  },
+                ).format(date);
+
+                return (
+                  <>
+                    <Card title={content.title} detail={formatted} meta=" " />
+                    <Spacer size={20} />
+                  </>
+                );
+              })}
+            </div>
+          </Container>
+        </Container>
+      </>
+    );
   }
 };
 
