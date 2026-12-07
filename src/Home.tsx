@@ -274,8 +274,8 @@ const Home = () => {
           <Container padding={true}>
             <div className={styles.schoolBox}>
               <Card
-                title="アルスコンピュータ専門学校 情報システム科 システム開発コース"
-                detail="令和9年3月 卒業見込 (令和8年4月 入学)"
+                title="学校法人郷学舎 アルスコンピュータ専門学校 情報システム科 システム開発コース"
+                detail="令和10年3月 卒業見込 (令和8年4月 入学)"
                 meta=" "
               />
             </div>
