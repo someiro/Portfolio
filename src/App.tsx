@@ -30,7 +30,7 @@ export default function App() {
             Portfolio
           </Text>
         }
-        right={<>ver 26.11</>}
+        right={<>ver 26.12</>}
       />
 
       <Spacer size={120} />

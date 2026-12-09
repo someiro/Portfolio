@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 import { Link } from "react-router-dom";
 
-import { Card, CardContainer, Container, Spacer } from "./components/liminal";
+import { Card, CardContainer, Container, Spacer, Loading } from "./components/liminal";
 import styles from "./home.module.css";
 
 import {
@@ -112,7 +112,6 @@ const Home = () => {
         .then((data) => setCert(data));
     };
     getCMS();
-    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -138,10 +137,15 @@ const Home = () => {
   }, [avatarUrl]);
 
   if (!myName || !link || !sns || !project || !cert) {
-    return null;
+    return (
+      <>
+      <Container padding={true}>
+        <Loading size={135} />
+      </Container>
+      </>
+    );
   }
 
-  if (!isLoading) {
     return (
       <>
         <Container padding={true}>
@@ -319,7 +323,7 @@ const Home = () => {
         </Container>
       </>
     );
-  }
+   
 };
 
 export default Home;
