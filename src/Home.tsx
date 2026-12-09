@@ -37,7 +37,6 @@ type CmsCollection = {
 
 const Home = () => {
   const [time, setTime] = useState("--:--:--");
-  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const updateTime = () => {
