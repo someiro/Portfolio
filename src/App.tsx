@@ -27,7 +27,7 @@ export default function App() {
         fixed={true}
         left={
           <Text size="xl" weight="bold">
-            {siteTitle}
+            Portfolio
           </Text>
         }
         right={<>ver 26.12</>}
