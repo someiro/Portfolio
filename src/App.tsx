@@ -21,9 +21,6 @@ export default function App() {
 
   return (
     <>
-      const siteTitle = "Portfolio";
-      const siteDescription = "someiro のポートフォリオサイト";
-
       <ScrollTop />
       <Header
         maxWidth={980}
