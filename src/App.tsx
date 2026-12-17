@@ -21,13 +21,16 @@ export default function App() {
 
   return (
     <>
+      const siteTitle = "Portfolio";
+      const siteDescription = "someiro のポートフォリオサイト";
+
       <ScrollTop />
       <Header
         maxWidth={980}
         fixed={true}
         left={
           <Text size="xl" weight="bold">
-            Portfolio
+            {siteTitle}
           </Text>
         }
         right={<>ver 26.12</>}
